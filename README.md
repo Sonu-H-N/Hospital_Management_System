@@ -195,6 +195,8 @@ a Receptionist token gets a 403 even when calling the API directly.
 Patient and appointment lists now support real server-side search,
 filtering, and (for patients) pagination, instead of rendering every
 row from an in-memory array.
+Appointments can also be filtered by an inclusive start and end date to
+quickly review a schedule window.
 
 ### Real dashboard notifications
 The original dashboard had three hardcoded example notifications. They

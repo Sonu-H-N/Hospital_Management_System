@@ -24,6 +24,16 @@ router.get(
     query("q").optional().trim().isLength({ max: 200 }),
     query("status").optional().isIn(STATUSES),
     query("date").optional().isISO8601(),
+    query("dateFrom")
+      .optional()
+      .matches(/^\d{4}-\d{2}-\d{2}$/)
+      .isISO8601({ strict: true, strictSeparator: true }),
+    query("dateTo")
+      .optional()
+      .matches(/^\d{4}-\d{2}-\d{2}$/)
+      .isISO8601({ strict: true, strictSeparator: true })
+      .custom((dateTo, { req }) => !req.query.dateFrom || dateTo >= req.query.dateFrom)
+      .withMessage("End date must be on or after start date."),
   ],
   handleValidation,
   (req, res, next) => {
@@ -41,6 +51,14 @@ router.get(
       if (req.query.date) {
         clauses.push("a.appt_date = @date");
         params.date = req.query.date;
+      }
+      if (req.query.dateFrom) {
+        clauses.push("a.appt_date >= @dateFrom");
+        params.dateFrom = req.query.dateFrom;
+      }
+      if (req.query.dateTo) {
+        clauses.push("a.appt_date <= @dateTo");
+        params.dateTo = req.query.dateTo;
       }
       const where = clauses.length ? `WHERE ${clauses.join(" AND ")}` : "";
       const rows = db.prepare(`${SELECT} ${where} ORDER BY a.appt_date ASC, a.appt_time ASC`).all(params);

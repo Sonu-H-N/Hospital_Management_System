@@ -48,7 +48,10 @@
           <option value="">All Status</option>
           <option>Confirmed</option><option>Pending</option><option>Cancelled</option>
         </select>
-        <input type="date" id="dateFilter" onchange="render()" style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text-primary);font-family:var(--font-body);font-size:13px;outline:none"/>
+        <label for="dateFromFilter" style="font-size:12px;color:var(--text-muted)">From</label>
+        <input type="date" id="dateFromFilter" aria-label="Appointments from date" onchange="render()" style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text-primary);font-family:var(--font-body);font-size:13px;outline:none"/>
+        <label for="dateToFilter" style="font-size:12px;color:var(--text-muted)">To</label>
+        <input type="date" id="dateToFilter" aria-label="Appointments through date" onchange="render()" style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text-primary);font-family:var(--font-body);font-size:13px;outline:none"/>
       </div>
       <button class="btn btn-primary" onclick="openModal()">➕ Book Appointment</button>
     </div>
@@ -112,6 +115,6 @@
 <script src="../js/api.js"></script>
 <script src="../js/ui.js"></script>
 <script src="../js/auth-guard.js"></script>
-<script src="../js/appointments.js"></script>
+<script src="../js/appointment.js"></script>
 </body>
 </html>

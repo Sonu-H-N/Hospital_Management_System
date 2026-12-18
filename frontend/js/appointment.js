@@ -17,7 +17,8 @@ document.getElementById('searchInput').addEventListener('input', () => {
   searchDebounce = setTimeout(render, 300);
 });
 document.getElementById('statusFilter').addEventListener('change', render);
-document.getElementById('dateFilter').addEventListener('change', render);
+document.getElementById('dateFromFilter').addEventListener('change', render);
+document.getElementById('dateToFilter').addEventListener('change', render);
 
 async function render() {
   const tbody = document.getElementById('apptBody');
@@ -27,7 +28,8 @@ async function render() {
     const res = await api.get('/appointments', {
       q: document.getElementById('searchInput').value.trim() || undefined,
       status: document.getElementById('statusFilter').value || undefined,
-      date: document.getElementById('dateFilter').value || undefined,
+      dateFrom: document.getElementById('dateFromFilter').value || undefined,
+      dateTo: document.getElementById('dateToFilter').value || undefined,
     });
 
     if (!res.data.length) {
